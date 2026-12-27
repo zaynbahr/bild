@@ -1,0 +1,1127 @@
+/* Fonts ------------------------------------------------------------------
+   The site uses one typeface everywhere: Jost (SIL Open Font License,
+   variable weight), hosted locally in assets/fonts/jost-var.woff2.
+
+   Neutra Text is NOT loaded. The block below is kept as a reference only:
+   it is commented out, so it has no effect at all. If a licensed copy of
+   Neutra Text (Light / Book / Bold) ever arrives, drop the woff2 files in
+   assets/fonts/ and swap the two family names — nothing else changes. */
+/* Neutra Text (licensed). Put the files in assets/fonts/ and uncomment:
+
+@font-face {
+    font-family: "Neutra Text";
+    src: url("../assets/fonts/neutra-text-light.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Neutra Text";
+    src: url("../assets/fonts/neutra-text-book.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Neutra Text";
+    src: url("../assets/fonts/neutra-text-bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+*/
+
+@font-face {
+    font-family: "Jost";
+    src: url("../assets/fonts/jost-var.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================================================================
+   BILD Production — portfolio
+   1. Base
+   2. Header & navigation
+   3. Grid & tiles
+   4. Project page
+   5. Bio
+   6. Contact
+   7. Lightbox
+   8. Footer
+   9. Motion
+   10. Responsive
+   ========================================================================== */
+
+/* 1. Base ----------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --gap: 20px;
+    --header-h: 80px;
+    --ink: #000;
+    --text: #454544;
+    --muted: #8b8b89;
+    --line: #e6e5e3;
+    --bg: #fff;
+    /* One typeface for the whole site: Jost, hosted in assets/fonts.
+       The system stack after it is only a stand-in for the split second
+       before the webfont arrives — it never changes the look once loaded. */
+    --font: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+            "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+    margin: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+    /* Form controls do not inherit the page font on their own: this keeps
+       every field on the same single typeface as the rest of the site. */
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+.site-main {
+    padding-top: var(--header-h);
+}
+
+.page-heading {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #111;
+    margin-bottom: 22px;
+}
+
+.text-link {
+    display: inline-block;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+}
+
+.empty-state {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 120px 24px;
+    text-align: center;
+}
+
+.empty-state h1 {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.grid-empty {
+    padding: 120px 24px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* 2. Header & navigation -------------------------------------------------- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-h);
+    background: var(--bg);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+}
+
+.header-inner {
+    width: 100%;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    z-index: 95;
+}
+
+.logo img {
+    height: 42px;
+    width: auto;
+}
+
+.site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.site-nav a {
+    display: inline-block;
+    padding: 6px 0;
+    font-size: 11px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--ink);
+    position: relative;
+}
+
+.site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a.is-active::after {
+    transform: scaleX(1);
+}
+
+.nav-toggle {
+    display: none;
+    position: relative;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-toggle__bar {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 1px;
+    background: var(--ink);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle__bar:nth-child(1) {
+    top: 12px;
+}
+
+.nav-toggle__bar:nth-child(2) {
+    top: 18px;
+}
+
+body.nav-open .nav-toggle__bar:nth-child(1) {
+    transform: translateY(3px) rotate(45deg);
+}
+
+body.nav-open .nav-toggle__bar:nth-child(2) {
+    transform: translateY(-3px) rotate(-45deg);
+}
+
+/* 3. Grid & tiles --------------------------------------------------------- */
+/* Every tile keeps the proportions of its own image: no cropping, no
+   stretching. Three columns on desktop, two on tablet, one on phone. */
+.grid {
+    column-count: 3;
+    column-gap: var(--gap);
+}
+
+/* Short sections (six projects or fewer): two wider columns. */
+.grid--two {
+    column-count: 2;
+}
+
+/* Section pages: one picture per row, full page width. */
+.grid-section {
+    display: block;
+}
+
+/* The columns are pure CSS. Nothing is measured or reordered in JavaScript, so
+   the page never moves under the reader's finger. */
+
+.grid .tile,
+.grid-section .tile {
+    display: block;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 var(--gap);
+}
+
+
+.grid-section .tile {
+    margin: 0 0 var(--gap);
+}
+
+.grid-section .tile:last-child {
+    margin-bottom: 0;
+}
+
+.tile {
+    position: relative;
+    color: var(--text);
+}
+
+.tile__frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #efeeec;
+}
+
+.tile__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: opacity 0.6s ease;
+}
+
+/* Pictures shot on a plain white background: a small object on a light card,
+   so the tile reads as a picture instead of a hole in the grid. */
+.tile--plain .tile__frame {
+    background: #f4f3f1;
+    padding: 26px;
+}
+
+.tile--plain .tile__img {
+    width: auto;
+    max-width: 100%;
+    max-height: 320px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.tile__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    /* Hidden, not just transparent: an empty video element would otherwise
+       paint a broken media glyph in its corner before the first frame. */
+    visibility: hidden;
+    transition: opacity 0.35s ease;
+}
+
+.tile.is-playing .tile__video {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tile__caption {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+    display: block;
+    text-align: left;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.tile__brand {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 6px;
+}
+
+.tile__title {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+}
+
+.tile__desc {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+/* Hover: the caption appears, the image stays as it is (no dimming layer).
+   Video tiles additionally start playing. */
+.tile:hover .tile__caption,
+.tile:focus-visible .tile__caption {
+    opacity: 1;
+}
+
+.tile__overlay {
+    display: none;
+}
+
+.tile.is-hidden {
+    display: none;
+}
+
+/* 4. Project page --------------------------------------------------------- */
+.project {
+    padding-bottom: 80px;
+}
+
+.project__head {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 64px 24px 48px;
+    text-align: center;
+}
+
+.project__brand {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.project__title {
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #111;
+    margin-bottom: 20px;
+}
+
+.project__desc {
+    max-width: 620px;
+    margin: 0 auto 30px;
+}
+
+.project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 48px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.project__meta dt {
+    margin-bottom: 6px;
+}
+
+.project__meta dd {
+    margin: 0;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-size: 12px;
+    max-width: 420px;
+}
+
+.project__media {
+    display: grid;
+    gap: var(--gap);
+}
+
+.project__video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #111;
+}
+
+/* The film opens on Vimeo in a new tab: the embed only plays on the account
+   that owns the video, so this never shows a player error block. */
+.project__video-link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: #fff;
+}
+
+.project__video-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+}
+
+.project__video-link:hover .project__video-poster {
+    opacity: 0.75;
+}
+
+.project__video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+}
+
+.project__video-play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -9px 0 0 -5px;
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent #fff;
+}
+
+.project__video-label {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.project__back {
+    margin: 26px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+.project__video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.project__figure {
+    margin: 0;
+}
+
+.project__figure-link {
+    display: block;
+    cursor: zoom-in;
+}
+
+.project__figure img {
+    width: 100%;
+    height: auto;
+}
+
+.project__nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 80px auto 0;
+    padding: 32px 24px 0;
+    border-top: 1px solid var(--line);
+}
+
+.project__nav-link {
+    max-width: 46%;
+}
+
+.project__nav-link--next {
+    text-align: right;
+    margin-left: auto;
+}
+
+.project__nav-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.project__nav-title {
+    font-size: 13px;
+    color: #111;
+}
+
+.project__nav-link:hover .project__nav-title {
+    opacity: 0.6;
+}
+
+
+/* Block grid variant (/v2): every row is closed on the page width, and the
+   picture fills its tile so no letterbox strip can appear. */
+.grid-mosaic[data-grid="blocks"] .tile__frame {
+    height: 100%;
+}
+
+.grid-mosaic[data-grid="blocks"] .tile__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Home: full width masonry, featured tiles take two columns --------------- */
+.home-layout {
+    padding: 28px 24px 96px;
+}
+
+/* Section pages: the intro keeps its own padding, the grid lines up with it. */
+.page-section .grid {
+    padding: 0 24px 96px;
+}
+
+/* Home and section pages: one picture per row, full page width, no holes. */
+.grid-mosaic {
+    position: relative;
+    display: block;
+}
+
+html.js .grid-mosaic {
+    grid-auto-rows: auto;
+    grid-auto-flow: row;
+}
+
+.grid-mosaic .tile,
+.grid-mosaic .tile--large {
+    grid-column: auto;
+    grid-row-end: auto !important;
+    margin: 0 0 var(--gap);
+}
+
+/* Section pages reuse the same masonry grid as the home page. */
+
+.section-intro {
+    max-width: 820px;
+    margin: 72px auto 0;
+    padding: 0 24px 40px;
+}
+
+.section-intro__title {
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: #111;
+    margin-bottom: 16px;
+}
+
+.section-intro__text {
+    max-width: 560px;
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--text);
+}
+
+/* 5. Bio ------------------------------------------------------------------ */
+.page-block {
+    padding: 72px 24px 96px;
+}
+
+.bio__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.bio__figure img {
+    width: 100%;
+    height: auto;
+}
+
+.bio__text {
+    max-width: 460px;
+}
+
+/* 6. Contact -------------------------------------------------------------- */
+.contact__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.contact__list {
+    display: grid;
+    gap: 18px;
+}
+
+.contact__item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.contact__label {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.contact__value {
+    font-size: 13px;
+}
+
+.contact-form {
+    display: grid;
+    gap: 22px;
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+}
+
+.field__label {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.field__input {
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    color: var(--text);
+    font: inherit;
+    border-radius: 0;
+    transition: border-color 0.25s ease;
+}
+
+.field__input:focus {
+    outline: none;
+    border-bottom-color: var(--ink);
+}
+
+.field__input--area {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.field__error {
+    font-size: 11px;
+    color: #b3261e;
+}
+
+.contact-form__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.button {
+    justify-self: start;
+    padding: 12px 34px;
+    border: 1px solid var(--ink);
+    background: none;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.button:hover {
+    background: var(--ink);
+    color: #fff;
+}
+
+.form-note {
+    margin-bottom: 24px;
+    font-size: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+}
+
+.form-note--ok {
+    border-color: #cfe3d1;
+    background: #f4faf5;
+}
+
+.form-note--error {
+    border-color: #eccfcb;
+    background: #fdf6f5;
+}
+
+/* 7. Lightbox ------------------------------------------------------------- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 8, 8, 0.96);
+    padding: 40px;
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox__figure {
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.lightbox__img {
+    max-width: 100%;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.lightbox__caption {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.lightbox__close,
+.lightbox__arrow {
+    position: absolute;
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+    padding: 10px;
+    opacity: 0.65;
+    transition: opacity 0.2s ease;
+}
+
+.lightbox__close:hover,
+.lightbox__arrow:hover {
+    opacity: 1;
+}
+
+.lightbox__close {
+    top: 18px;
+    right: 22px;
+    font-size: 30px;
+}
+
+.lightbox__arrow {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+}
+
+.lightbox__arrow--prev {
+    left: 18px;
+}
+
+.lightbox__arrow--next {
+    right: 18px;
+}
+
+/* 8. Footer --------------------------------------------------------------- */
+.site-footer {
+    padding: 40px 24px 48px;
+    text-align: center;
+}
+
+.site-footer__text {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* 9. Motion --------------------------------------------------------------- */
+html.js .tile {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+html.js .tile.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    html.js .tile,
+    html.js .tile.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .tile__img,
+    .tile__overlay,
+    .tile__caption {
+        transition: none;
+    }
+}
+
+/* Splash (only when enabled in php/config.php) */
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.splash.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.splash__inner {
+    text-align: center;
+}
+
+.splash__logo {
+    width: 132px;
+    height: auto;
+    margin: 0 auto 34px;
+}
+
+.splash__social {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+}
+
+.splash__social a {
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.splash__social a:hover {
+    opacity: 1;
+}
+
+/* 10. Responsive ---------------------------------------------------------- */
+/* Six named sections make the bar wide: tighten it on medium screens. */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .site-nav__list {
+        gap: 14px;
+    }
+
+    .site-nav a {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+    }
+}
+
+@media (max-width: 1023px) {
+    :root {
+        --gap: 16px;
+    }
+
+    .grid {
+        column-count: 2;
+    }
+
+    .home-layout {
+        padding: 22px 24px 72px;
+    }
+
+    .page-section .grid {
+        padding: 0 24px 72px;
+    }
+
+    .bio__inner,
+    .contact__inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .section-intro {
+        margin-top: 64px;
+        padding: 0 24px 56px;
+    }
+
+    .project__head {
+        padding: 44px 24px 32px;
+    }
+}
+
+@media (max-width: 899px) {
+    .nav-toggle {
+        display: block;
+    }
+
+    .site-nav {
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        z-index: 90;
+    }
+
+    body.nav-open .site-nav {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.nav-open {
+        overflow: hidden;
+    }
+
+    .site-nav__list {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+    }
+
+    .site-nav a {
+        font-size: 13px;
+        letter-spacing: 1.6px;
+    }
+}
+
+@media (max-width: 639px) {
+    :root {
+        --gap: 12px;
+        --header-h: 62px;
+    }
+
+    .header-inner {
+        padding: 0 16px;
+    }
+
+    .logo img {
+        height: 32px;
+    }
+
+    .grid {
+        column-count: 1;
+    }
+
+    /* Phones: one tile per row, every tile the same width. */
+
+
+    .tile__caption {
+        left: 14px;
+        right: 14px;
+        bottom: 12px;
+    }
+
+    .project__title {
+        font-size: 20px;
+    }
+
+    .project__nav {
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 56px;
+    }
+
+    .project__nav-link {
+        max-width: 100%;
+    }
+
+    .project__nav-link--next {
+        text-align: left;
+        margin-left: 0;
+    }
+
+    .lightbox {
+        padding: 16px;
+    }
+
+    .lightbox__arrow {
+        font-size: 32px;
+    }
+
+    .page-block {
+        padding: 40px 16px 64px;
+    }
+
+}
